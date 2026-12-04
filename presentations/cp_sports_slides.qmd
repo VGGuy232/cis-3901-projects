@@ -1,0 +1,118 @@
+---
+# WRITE: What is this about, and who made it? (a title that names your topic)
+title: "How a Judge changes a Verdict"
+author: "Samuel Taylor"
+format:
+  revealjs:
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+<!--
+About 5–7 slides that show a finding (about one minute each). Copy a `##`
+block to add one. Speaker notes are public: leave them out.
+
+Edit the code in the script. The report and the slides only read it.
+- The code lives in scripts/cp_sports.R. No code is pasted here: code
+  typed into a chunk here is ignored on render (the chunk runs the
+  script's code). Fix figures in the script.
+- A figure appears by naming its chunk: copy a figure chunk below and
+  change ref.label to the chunk's name in the script (fig1 ... fig4).
+- Replace each WRITE: line with your own words, and each fig-alt with one
+  sentence on what the reader should see in YOUR figure.
+-->
+
+```{r}
+#| label: project-root
+#| include: false
+# The slides run from presentations/; this makes the code run from the
+# project folder, so the script's paths (data/...) work here too.
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+```{r}
+#| label: read-script
+#| include: false
+knitr::read_chunk("scripts/cp_sports.R")
+```
+
+```{r}
+#| label: run-script
+#| include: false
+#| ref.label:
+#|   - setup
+#|   - helpers
+#|   - data
+#|   - move1
+#|   - move2
+#|   - move3
+#|   - prepared
+#|   - fig1
+#|   - fig2
+#|   - fig3
+#|   - fig4
+#|   - pathb
+```
+
+## Question(s)
+
+<!-- Your questions, naming the outcome and the groups compared. -->
+
+- Q1) How often do matches end with judges in agreement? (Agreement, Rounds)
+- Q2) Does a lower score margin from one judge show less agreement verdicts? (Judge1 Margin, Rounds, Agreement)
+
+## Data
+
+<!-- Where it's from, what one row is, how many rows, what you made or
+filtered. -->
+
+MMA decisions. MMA Decisions. (n.d.). http://mmadecisions.com/ 
+ESPN Internet Ventures. (n.d.). MMA on ESPN - UFC, PFL and Bellator Fights Coverage. ESPN. https://www.espn.com/mma/ 
+One row is one match
+
+My file has
+`r scales::comma(nrow(sports))` rows; after my data moves,
+`r scales::comma(nrow(prepared))`.
+
+## Judges Agree Less If Match Lasts 12 Rounds
+
+<!-- State the finding in one sentence as this slide's heading, then the
+figure. -->
+
+```{r}
+#| label: finding-1
+#| ref.label: fig1
+#| fig-alt: "This figure shows that the agreement rate is fairly high [3/4] in matches of length 3 and 5 rounds, while significantly lower in those with 12 rounds"
+```
+
+## Judge Margin highest when Agreed
+
+```{r}
+#| label: finding-2
+#| ref.label: fig2
+#| fig-alt: "This figure shows the average margin for each agreement value; it is given that the mean margin for an agreed verdict is higher than all other verdicts"
+```
+
+
+## What it shows, and its limits
+
+<!-- Differences, not causes; small groups; what the data can't tell us. -->
+
+- Figure 1) This graph shows that, according to our data, judges agree less on a decision when the match lasts for 12 rounds
+- Figure 2)  The graph shows that judge1's score margin falls highest on average when the verdict is in agreement for the match.
+- The data cannot tell us how popular the fighter is, the judge's bias, and the judge's skills in argument
+
+## Why it matters
+
+Our findings show us that, based on the data, matches which last longer tend to less often have unanimous decisions. Additionally, it shows that one judge often votes further from average when agreement verdicts are given.
+
+## Sources and AI use
+
+<!-- Data citation, any new tool, one-line AI statement (or "none"). -->
+
+- MMA decisions. MMA Decisions. (n.d.). http://mmadecisions.com/ 
+ESPN Internet Ventures. (n.d.). MMA on ESPN - UFC, PFL and Bellator Fights Coverage. ESPN. https://www.espn.com/mma/ 
+- AI use: none

@@ -1,0 +1,187 @@
+---
+title: "Challenge Project: Sports Data"
+subtitle: "CIS-3901 · Challenge Project"
+author: "Samuel Taylor"
+date: today
+format:
+  html:
+    toc: true
+    code-fold: false
+    embed-resources: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+::: {.callout-important}
+## Edit the code in the script. The report and the slides only read it.
+
+The code lives in `scripts/cp_sports.R`. Your words (questions, findings,
+limits) live in the report and the slides. Keep the code chunks here empty:
+on render, each one runs the script's code, so code typed into them is
+ignored. Fix the code in the script.
+:::
+
+```{r}
+#| label: project-root
+#| include: false
+# The report runs from reports/; this makes the code run from the project
+# folder, so the script's paths (data/...) work here too.
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+```{r}
+#| label: read-script
+#| include: false
+# All the code lives in the script. Each empty chunk below takes the code
+# with that "## ---- name ----" label there, and shows it with its output.
+knitr::read_chunk("scripts/cp_sports.R")
+```
+
+```{r}
+#| label: setup
+#| include: false
+```
+
+```{r}
+#| label: helpers
+#| include: false
+```
+
+<!--
+How to use this template
+- Replace every line that starts with "WRITE:" with your own sentences.
+- Replace "Your Name" above (a first name or initials is fine: this page is
+  public).
+- Replace each fig-alt with one sentence on what the reader should see in
+  YOUR figure.
+- Change code only in the script, never here: code typed into a chunk here
+  is ignored on render (the chunk runs the script's code).
+- Render, then commit and push (project page).
+-->
+
+## Questions
+
+WRITE: your two or three questions, one sentence each, naming the outcome
+and the groups compared.
+
+- Q1) How often do matches end with judges in agreement? 
+- Q2) Does a lower score margin from one judge show less agreement verdicts? 
+
+### Changes from my approved proposal
+
+I decided, through the working process, to use a jitterplot to see means of each agreement verdict's margin from judge 1.
+
+## Data
+
+MMA decisions. MMA Decisions. (n.d.). http://mmadecisions.com/ 
+ESPN Internet Ventures. (n.d.). MMA on ESPN - UFC, PFL and Bellator Fights Coverage. ESPN. https://www.espn.com/mma/ 
+One row is one match (5000 rows)
+
+```{r}
+#| label: data
+```
+
+### Data move 1
+
+```{r}
+#| label: move1
+```
+
+What it does and why my question needs it: This move creates new columns, allowing us to use the number of rounds in a match as a factor, gives us a boolean value for figure1, and interprets the judge1_margin column as an absolute value. This makes the data easier to work with and apply to see trends.
+
+### Data move 2
+
+<!-- Not using move 2 or 3? Delete its heading, chunk and line. -->
+
+```{r}
+#| label: move2
+```
+
+What it does and why my question needs it: This move merges all three unique judge-specific rulings into one value; all are small groups, and this allows for a larger group to compare with.
+
+
+## Figures
+
+### Judges Agree Less If Match Lasts 12 Rounds
+
+```{r}
+#| label: fig1
+#| echo: false
+#| fig-alt: "This figure shows that the agreement rate is fairly high [3/4] in matches of length 3 and 5 rounds, while significantly lower in those with 12 rounds"
+```
+
+Grammar line: x: percentage with agreement outcome, y: rounds within the occurrence's match, fill: true/false value for agreement, scales: percent
+
+What it shows: This graph shows that, according to our data, judges agree less on a decision when the match lasts for 12 rounds
+
+### Judge Margin highest when Agreed
+
+```{r}
+#| label: fig2
+#| echo: false
+#| fig-alt: "This figure shows the average margin for each agreement value; it is given that the mean margin for an agreed verdict is higher than all other verdicts"
+```
+
+Grammar line: x: Agreement Verdict, y: Absolute Value of Judge1's score margin and Mean of Score Margin, panel: Number of Rounds in a match
+
+What it shows: The graph shows that judge1's score margin falls highest on average when the verdict is in agreement for the match.
+
+
+## Integrity audit
+
+<!-- One row per final figure: at least two of the 14 codes (project page,
+Reference), one fix you made, and why. -->
+
+| Figure | Codes it meets (at least two) | One fix I made | Why |
+|---|---|---|---|
+| Fig1 | I6, I3 | I changed the legend label | Describing the outcome is far more versatile than just asking if it has the outcome |
+| Fig2 | D3, P3 | I simplified the title | This allows for interpretation that cannot be missed |
+| | | | |
+
+### Color check
+
+```{r}
+#| label: color-checks
+#| echo: false
+```
+
+### Before and after
+
+<!-- Left: fig_before (the earlier version, in the script). Right: the
+final version: change fig1 in ref.label below to the figure it matches. -->
+
+```{r}
+#| label: before-and-after
+#| ref.label: [fig_before, fig1]
+#| echo: false
+#| layout-ncol: 2
+#| fig-alt:
+#|   - "The earlier version labelled axis and parts"
+#|   - "The recent version displays a proposition about the graph"
+```
+
+How the change alters what a reader sees: The change in labelling allows for the reader to interpret the graph without a speaker pointing out differences.
+
+
+## Limits
+
+The data cannot tell us how popular the fighter is, the judge's bias, and the judge's skills in argument
+
+## Why it matters
+
+Our findings show us that, based on the data, matches which last longer tend to less often have unanimous decisions. Additionally, it shows that one judge often votes further from average when agreement verdicts are given.
+
+## Sources
+
+MMA decisions. MMA Decisions. (n.d.). http://mmadecisions.com/ 
+ESPN Internet Ventures. (n.d.). MMA on ESPN - UFC, PFL and Bellator Fights Coverage. ESPN. https://www.espn.com/mma/ 
+
+## Acknowledgments
+
+GeeksForGeeks, Reddit, StackOverflow, and my previous code
+
+## AI use
+
+AI use: None

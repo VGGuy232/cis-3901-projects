@@ -628,5 +628,54 @@
     "title": "Fairness Data: Income Gap between Sexes",
     "section": "Limits",
     "text": "Limits\n\nWe have 5000 occurrences, but several issues arise; Significantly fewer inputs from females than males (2/1 ratio) Can not take into account those who could not participate in the study Indicator point but does not account for far extremes of income (100K or 20K, for example)."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#questions",
+    "href": "presentations/cp_sports_slides.html#questions",
+    "title": "How a Judge changes a Verdict",
+    "section": "Question(s)",
+    "text": "Question(s)\n\n\nQ1) How often do matches end with judges in agreement? (Agreement, Rounds)\nQ2) Does a lower score margin from one judge show less agreement verdicts? (Judge1 Margin, Rounds, Agreement)"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#data",
+    "href": "presentations/cp_sports_slides.html#data",
+    "title": "How a Judge changes a Verdict",
+    "section": "Data",
+    "text": "Data\n\nMMA decisions. MMA Decisions. (n.d.). http://mmadecisions.com/ ESPN Internet Ventures. (n.d.). MMA on ESPN - UFC, PFL and Bellator Fights Coverage. ESPN. https://www.espn.com/mma/ One row is one match\nMy file has 5,000 rows; after my data moves, 5,000."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#judges-agree-less-if-match-lasts-12-rounds",
+    "href": "presentations/cp_sports_slides.html#judges-agree-less-if-match-lasts-12-rounds",
+    "title": "How a Judge changes a Verdict",
+    "section": "Judges Agree Less If Match Lasts 12 Rounds",
+    "text": "Judges Agree Less If Match Lasts 12 Rounds"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#judge-margin-highest-when-agreed",
+    "href": "presentations/cp_sports_slides.html#judge-margin-highest-when-agreed",
+    "title": "How a Judge changes a Verdict",
+    "section": "Judge Margin highest when Agreed",
+    "text": "Judge Margin highest when Agreed"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#what-it-shows-and-its-limits",
+    "href": "presentations/cp_sports_slides.html#what-it-shows-and-its-limits",
+    "title": "How a Judge changes a Verdict",
+    "section": "What it shows, and its limits",
+    "text": "What it shows, and its limits\n\n\nFigure 1) This graph shows that, according to our data, judges agree less on a decision when the match lasts for 12 rounds\nFigure 2) The graph shows that judge1’s score margin falls highest on average when the verdict is in agreement for the match.\nThe data cannot tell us how popular the fighter is, the judge’s bias, and the judge’s skills in argument"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#why-it-matters",
+    "href": "presentations/cp_sports_slides.html#why-it-matters",
+    "title": "How a Judge changes a Verdict",
+    "section": "Why it matters",
+    "text": "Why it matters\nOur findings show us that, based on the data, matches which last longer tend to less often have unanimous decisions. Additionally, it shows that one judge often votes further from average when agreement verdicts are given."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#sources-and-ai-use",
+    "href": "presentations/cp_sports_slides.html#sources-and-ai-use",
+    "title": "How a Judge changes a Verdict",
+    "section": "Sources and AI use",
+    "text": "Sources and AI use\n\n\nMMA decisions. MMA Decisions. (n.d.). http://mmadecisions.com/ ESPN Internet Ventures. (n.d.). MMA on ESPN - UFC, PFL and Bellator Fights Coverage. ESPN. https://www.espn.com/mma/\nAI use: none"
   }
 ]

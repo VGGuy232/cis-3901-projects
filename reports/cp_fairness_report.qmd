@@ -183,17 +183,6 @@ final version: change fig1 in ref.label below to the figure it matches. -->
 
 How the change alters what a reader sees: I applied far greater labels, which state the finding rather than the data, so readers can interpret the graph with a base knowledge of what to look for
 
-## Path B (only if you chose it)
-
-<!-- Path A? Delete this section. -->
-
-```{r}
-#| label: pathb
-#| echo: false
-```
-
-How my new tool fits the grammar of graphics: WRITE:
-
 ## Limits
 
 Some groups under marital_status were very small, and therefore were combined for legibility.
