@@ -1,7 +1,7 @@
 ---
 # WRITE: What is this about, and who made it? (a title that names your topic)
-title: "WRITE: your title"
-author: "Your Name"
+title: "Fairness Data: Income Gap between Sexes"
+author: "Samuel Taylor"
 format:
   revealjs:
     embed-resources: true
@@ -11,6 +11,7 @@ execute:
   message: false
 ---
 
+```{=html}
 <!--
 About 5–7 slides that show a finding (about one minute each). Copy a `##`
 block to add one. Speaker notes are public: leave them out.
@@ -24,6 +25,7 @@ Edit the code in the script. The report and the slides only read it.
 - Replace each WRITE: line with your own words, and each fig-alt with one
   sentence on what the reader should see in YOUR figure.
 -->
+```
 
 ```{r}
 #| label: project-root
@@ -61,60 +63,76 @@ knitr::read_chunk("scripts/cp_fairness.R")
 
 <!-- Your questions, naming the outcome and the groups compared. -->
 
-WRITE: your questions.
+Q1) Within each marital status, how do female's and male's weekly hours compare?
+
+Q2) Within each marital status, how does the share of females earning over \$50K compare with the share of males?
+
+Q3) Within each marital status, how do female's and male's weekly hours compare?
 
 ## Data
 
+```{=html}
 <!-- Where it's from, what one row is, how many rows, what you made or
 filtered. -->
+```
 
-WRITE: where the data are from and what one row is. My file has
-`r scales::comma(nrow(fairness))` rows; after my data moves,
-`r scales::comma(nrow(prepared))`.
+*Adult* \[Dataset\]. Accessed through Fairlearn (`fetch_adult`). One row is one person My file has `r scales::comma(nrow(fairness))` rows; after my data moves, `r scales::comma(nrow(prepared))`.
 
-## WRITE: finding 1 headline
+## Income Gap between Males and Females
 
+```{=html}
 <!-- State the finding in one sentence as this slide's heading, then the
 figure. -->
+```
 
 ```{r}
 #| label: finding-1
 #| ref.label: fig1
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Finding shows over double the shares of males in our data make over 50K compared to females."
 ```
 
-## WRITE: finding 2 headline
+## Married Individuals tend to Make More
 
 ```{r}
 #| label: finding-2
 #| ref.label: fig2
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "In our data, those traditionally married make more money"
 ```
 
-## WRITE: finding 3 headline
+## Males Shown to Work More Hours
 
 <!-- Two questions? You can remove this slide. -->
 
 ```{r}
 #| label: finding-3
 #| ref.label: fig3
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Married Males work the most hours"
 ```
 
-## What it shows, and its limits
+## What it shows
 
 <!-- Differences, not causes; small groups; what the data can't tell us. -->
 
-- WRITE: what the figures show (differences, not causes).
-- WRITE: which groups are small (their n), and what the data can't tell us.
+- We see the large gap in those making over 50K a year that are female compared to those who are male. Additionally, those who are traditionally married more often have an income over our indicator. Finally, on average in our data, those who are not married are shown to work less hours. Interestingly, males who are married work significantly more, while females work just slightly more (and less than those previously married).
+
+## Limits
+
+- We have 5000 occurrences, but several issues arise; 
+Significantly fewer inputs from females than males (2/1 ratio)
+Can not take into account those who could not participate in the study
+Indicator point but does not account for far extremes of income (100K or 20K, for example).
 
 ## Why it matters
 
-WRITE: one or two sentences on what your findings mean for the audience.
+This data shows that there is indeed an income gap. There are, however, other factors to take into account, such as if those individuals are married or not-- this affects some factors we can measure and some we did not collect, such as the weekly hours one person is working versus their children at home or work experience. There is clearly a gap between the amount of money males and females make, and we were able to look at some of the factors behind that.
 
 ## Sources and AI use
 
 <!-- Data citation, any new tool, one-line AI statement (or "none"). -->
 
-- WRITE: data citation (APA), and any new package (Path B).
-- WRITE: "AI use: I used [tool] to [what for]." or "AI use: none."
+- Becker, B.& Kohavi, R.(1996).*Adult* \[Dataset\].UCI Machine Learning Repository. https://doi.org/10.24432/C5XW20. Accessed through Fairlearn (`fetch_adult`).
+Stack Overflow. (2022, March 1). How do you add quantifying "count" labels to bar graphs made with ggplot2 in R? https://stackoverflow.com/questions/71302816/how-do-you-add-quantifying-count-labels-to-bar-graphs-made-with-ggplot2-in-r 
+GeeksforGeeks. (2025, July 23). Plotting large datasets with ggplot2's geom_point() and geom_bin2d(). https://www.geeksforgeeks.org/r-language/plotting-large-datasets-with-ggplot2s-geom_point-and-geom_bin2/
+
+.
+- AI use: none.

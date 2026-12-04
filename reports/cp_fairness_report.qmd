@@ -1,7 +1,7 @@
 ---
 title: "Challenge Project: Fairness Data"
 subtitle: "CIS-3901 · Challenge Project"
-author: "Your Name"
+author: "Samuel Taylor"
 date: today
 format:
   html:
@@ -63,20 +63,23 @@ How to use this template
 
 ## Questions
 
-WRITE: your two or three questions, one sentence each, naming the outcome
-and the groups compared.
 
-1. WRITE:
-2. WRITE:
+Q1) Within each marital status, how do female's and male's weekly hours compare?
+
+Q2) Within each marital status, how does the share of females earning over \$50K compare with the share of males?
+
+Q3) Within each marital status, how do female's and male's weekly hours compare?
+
 
 ### Changes from my approved proposal
 
-WRITE: one line for each change, and why; or "None".
+None
 
 ## Data
 
-WRITE: where the data come from (cite them in Sources), what one row is,
-and how many rows.
+*Adult* \[Dataset\].
+Accessed through Fairlearn (`fetch_adult`).
+One row is one person (5000 rows)
 
 ```{r}
 #| label: data
@@ -88,7 +91,7 @@ and how many rows.
 #| label: move1
 ```
 
-What it does and why my question needs it: WRITE:
+What it does and why my question needs it: This move simply removes data columns we do not need, for ease of interpretation.
 
 ### Data move 2
 
@@ -98,72 +101,52 @@ What it does and why my question needs it: WRITE:
 #| label: move2
 ```
 
-What it does and why my question needs it: WRITE:
-
-### Data move 3
-
-```{r}
-#| label: move3
-```
-
-What it does and why my question needs it: WRITE:
+What it does and why my question needs it: This move combines multiple inputs from marital_status into bigger groups, so data can be simplified and interpreted using common language group names.
 
 ```{r}
 #| label: prepared
 #| include: false
 ```
 
+
 ## Figures
 
-### WRITE: Figure 1 headline (the finding, in one sentence)
+### Income Gap between Males and Females
 
 ```{r}
 #| label: fig1
 #| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Finding shows over double the shares of males in our data make over 50K compared to females."
 ```
 
-Grammar line: WRITE:
+Grammar line: x: share of those with income >50K, y: Sex of occurance, fill: income range, geom: bar, scales: percent
 
-What it shows: WRITE:
+What it shows: We can see that a larger share of males make over 50K in our data than females.
 
-### WRITE: Figure 2 headline
+### Married Individuals tend to Make More
 
 ```{r}
 #| label: fig2
 #| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "In our data, those traditionally married make more money"
 ```
 
-Grammar line: WRITE:
+Grammar line: x: Marital Status label, y: Share of those above indicator income, panel: Sex of occurrence, geom: bar, scales: percent
 
-What it shows: WRITE:
+What it shows: We can see that, according to our data, both married male and female participants tend to make over 50K more often.
 
-### WRITE: Figure 3 headline
+### Males Shown to Work More Hours
 
 ```{r}
 #| label: fig3
 #| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Married Males work the most hours"
 ```
 
-Grammar line: WRITE:
+Grammar line: x: Marital Status label, y: Hours worked per week, panel: Sex of occurrence, geom: jitter and point, text label: means
 
-What it shows: WRITE:
+What it shows: Our figure shows that married males tend to work the most hours in our data, with our lowest group being those who have never been married working the fewest hours
 
-### WRITE: Figure 4 headline
-
-<!-- Figure 4 is optional: delete this section if you don't use it. -->
-
-```{r}
-#| label: fig4
-#| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
-```
-
-Grammar line: WRITE:
-
-What it shows: WRITE:
 
 ## Integrity audit
 
@@ -172,9 +155,9 @@ Reference), one fix you made, and why. -->
 
 | Figure | Codes it meets (at least two) | One fix I made | Why |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| Fig1 | I4, P2 | I chose a more proposing title | The reader is now able to understand my point.|
+| Fig2 | I5, D4 | I combined marital statuses | New titles are less confusing, and low-number groups are interpreted proportionately |
+| Fig3 | I2, D3 | I plotted means directly on the graph | The spread of each data group is still visible, but the means are integrated for interpretation |
 
 ### Color check
 
@@ -194,11 +177,11 @@ final version: change fig1 in ref.label below to the figure it matches. -->
 #| echo: false
 #| layout-ncol: 2
 #| fig-alt:
-#|   - "WRITE: one sentence on the earlier version"
-#|   - "WRITE: one sentence on the final version"
+#|   - "Earlier version: a bar graph of shares of those who make over 50K who are male or female"
+#|   - "Recent version: a labelled bar graph to show the income gap between males and females"
 ```
 
-How the change alters what a reader sees: WRITE:
+How the change alters what a reader sees: I applied far greater labels, which state the finding rather than the data, so readers can interpret the graph with a base knowledge of what to look for
 
 ## Path B (only if you chose it)
 
@@ -213,24 +196,25 @@ How my new tool fits the grammar of graphics: WRITE:
 
 ## Limits
 
-WRITE: differences, not causes; small groups (with their n); what the data
-can't tell us.
+Some groups under marital_status were very small, and therefore were combined for legibility.
+However, the Female-labelled occurance count was roughly half of the Male-labelled occurance count, and therefore may not be entirely accurate in conclusions.
+We also cannot account for outside factors in our questions, such as presence of offspring, work experience, or those who did not give answer.
 
 ## Why it matters
 
-WRITE: one or two sentences on what your findings mean for the reader.
+This data shows that there is indeed an income gap. There are, however, other factors to take into account, such as if those individuals are married or not-- this affects some factors we can measure and some we did not collect, such as the weekly hours one person is working versus their children at home or work experience. There is clearly a gap between the amount of money males and females make, and we were able to look at some of the factors behind that.
 
 ## Sources
 
-WRITE: APA references for your dataset (Fairlearn and the original source)
-and for any new package (Path B).
+Becker, B.& Kohavi, R.(1996).*Adult* \[Dataset\].UCI Machine Learning Repository. https://doi.org/10.24432/C5XW20. Accessed through Fairlearn (`fetch_adult`).
+Stack Overflow. (2022, March 1). How do you add quantifying "count" labels to bar graphs made with ggplot2 in R? https://stackoverflow.com/questions/71302816/how-do-you-add-quantifying-count-labels-to-bar-graphs-made-with-ggplot2-in-r 
+GeeksforGeeks. (2025, July 23). Plotting large datasets with ggplot2's geom_point() and geom_bin2d(). https://www.geeksforgeeks.org/r-language/plotting-large-datasets-with-ggplot2s-geom_point-and-geom_bin2/
+
 
 ## Acknowledgments
 
-WRITE: people who helped (a classmate, a tutor), or "None".
+StackOverflow, Reddit and GeeksForGeeks
 
 ## AI use
 
-WRITE: one public line only: "AI use: I used [tool] to [what for]." or
-"AI use: none." (Your AI log and conversations go in Blackboard, never
-here: project page.)
+AI Use: None

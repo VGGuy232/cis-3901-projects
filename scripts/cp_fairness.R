@@ -296,15 +296,9 @@ move2 <- move1 %>% mutate(marital_status = fct_collapse(marital_status, "Traditi
 # Example: move2 <- move1 %>% mutate(...)
 # show_change(move1, move2, group = ...)
 
-## ---- move3 ----
-# Why my question needs this: ___
-move3 <- move2
-# Example: move3 <- move2 %>% filter(...)
-# show_change(move2, move3, group = ...)
-
 ## ---- prepared ----
 # Your figures use prepared: the data after your moves (as is until then).
-prepared <- move3
+prepared <- move2
 
 
 ## ---- about-figures ----
