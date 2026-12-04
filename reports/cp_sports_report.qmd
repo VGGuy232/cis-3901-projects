@@ -12,15 +12,18 @@ execute:
   echo: true
   warning: false
   message: false
+editor: 
+  markdown: 
+    wrap: 72
 ---
 
-::: {.callout-important}
+::: callout-important
 ## Edit the code in the script. The report and the slides only read it.
 
-The code lives in `scripts/cp_sports.R`. Your words (questions, findings,
-limits) live in the report and the slides. Keep the code chunks here empty:
-on render, each one runs the script's code, so code typed into them is
-ignored. Fix the code in the script.
+The code lives in `scripts/cp_sports.R`. Your words (questions,
+findings, limits) live in the report and the slides. Keep the code
+chunks here empty: on render, each one runs the script's code, so code
+typed into them is ignored. Fix the code in the script.
 :::
 
 ```{r}
@@ -49,6 +52,7 @@ knitr::read_chunk("scripts/cp_sports.R")
 #| include: false
 ```
 
+```{=html}
 <!--
 How to use this template
 - Replace every line that starts with "WRITE:" with your own sentences.
@@ -60,24 +64,25 @@ How to use this template
   is ignored on render (the chunk runs the script's code).
 - Render, then commit and push (project page).
 -->
+```
 
 ## Questions
 
-WRITE: your two or three questions, one sentence each, naming the outcome
-and the groups compared.
-
-- Q1) How often do matches end with judges in agreement? 
-- Q2) Does a lower score margin from one judge show less agreement verdicts? 
+- Q1) How often do matches end with judges in agreement?
+- Q2) Does a lower score margin from one judge show less agreement
+  verdicts?
 
 ### Changes from my approved proposal
 
-I decided, through the working process, to use a jitterplot to see means of each agreement verdict's margin from judge 1.
+I decided, through the working process, to use a jitterplot to see means
+of each agreement verdict's margin from judge 1.
 
 ## Data
 
-MMA decisions. MMA Decisions. (n.d.). http://mmadecisions.com/ 
-ESPN Internet Ventures. (n.d.). MMA on ESPN - UFC, PFL and Bellator Fights Coverage. ESPN. https://www.espn.com/mma/ 
-One row is one match (5000 rows)
+MMA decisions. MMA Decisions. (n.d.). http://mmadecisions.com/ ESPN
+Internet Ventures. (n.d.). MMA on ESPN - UFC, PFL and Bellator Fights
+Coverage. ESPN. https://www.espn.com/mma/ One row is one match (5000
+rows)
 
 ```{r}
 #| label: data
@@ -89,18 +94,21 @@ One row is one match (5000 rows)
 #| label: move1
 ```
 
-What it does and why my question needs it: This move creates new columns, allowing us to use the number of rounds in a match as a factor, gives us a boolean value for figure1, and interprets the judge1_margin column as an absolute value. This makes the data easier to work with and apply to see trends.
+What it does and why my question needs it: This move creates new
+columns, allowing us to use the number of rounds in a match as a factor,
+gives us a boolean value for figure1, and interprets the judge1_margin
+column as an absolute value. This makes the data easier to work with and
+apply to see trends.
 
 ### Data move 2
-
-<!-- Not using move 2 or 3? Delete its heading, chunk and line. -->
 
 ```{r}
 #| label: move2
 ```
 
-What it does and why my question needs it: This move merges all three unique judge-specific rulings into one value; all are small groups, and this allows for a larger group to compare with.
-
+What it does and why my question needs it: This move merges all three
+unique judge-specific rulings into one value; all are small groups, and
+this allows for a larger group to compare with.
 
 ## Figures
 
@@ -112,9 +120,12 @@ What it does and why my question needs it: This move merges all three unique jud
 #| fig-alt: "This figure shows that the agreement rate is fairly high [3/4] in matches of length 3 and 5 rounds, while significantly lower in those with 12 rounds"
 ```
 
-Grammar line: x: percentage with agreement outcome, y: rounds within the occurrence's match, fill: true/false value for agreement, scales: percent
+Grammar line: x: percentage with agreement outcome, y: rounds within the
+occurrence's match, fill: true/false value for agreement, scales:
+percent
 
-What it shows: This graph shows that, according to our data, judges agree less on a decision when the match lasts for 12 rounds
+What it shows: This graph shows that, according to our data, judges
+agree less on a decision when the match lasts for 12 rounds
 
 ### Judge Margin highest when Agreed
 
@@ -124,21 +135,24 @@ What it shows: This graph shows that, according to our data, judges agree less o
 #| fig-alt: "This figure shows the average margin for each agreement value; it is given that the mean margin for an agreed verdict is higher than all other verdicts"
 ```
 
-Grammar line: x: Agreement Verdict, y: Absolute Value of Judge1's score margin and Mean of Score Margin, panel: Number of Rounds in a match
+Grammar line: x: Agreement Verdict, y: Absolute Value of Judge1's score
+margin and Mean of Score Margin, panel: Number of Rounds in a match
 
-What it shows: The graph shows that judge1's score margin falls highest on average when the verdict is in agreement for the match.
-
+What it shows: The graph shows that judge1's score margin falls highest
+on average when the verdict is in agreement for the match.
 
 ## Integrity audit
 
+```{=html}
 <!-- One row per final figure: at least two of the 14 codes (project page,
 Reference), one fix you made, and why. -->
+```
 
 | Figure | Codes it meets (at least two) | One fix I made | Why |
-|---|---|---|---|
+|------------------|------------------|------------------|------------------|
 | Fig1 | I6, I3 | I changed the legend label | Describing the outcome is far more versatile than just asking if it has the outcome |
 | Fig2 | D3, P3 | I simplified the title | This allows for interpretation that cannot be missed |
-| | | | |
+|  |  |  |  |
 
 ### Color check
 
@@ -149,8 +163,10 @@ Reference), one fix you made, and why. -->
 
 ### Before and after
 
+```{=html}
 <!-- Left: fig_before (the earlier version, in the script). Right: the
 final version: change fig1 in ref.label below to the figure it matches. -->
+```
 
 ```{r}
 #| label: before-and-after
@@ -162,21 +178,27 @@ final version: change fig1 in ref.label below to the figure it matches. -->
 #|   - "The recent version displays a proposition about the graph"
 ```
 
-How the change alters what a reader sees: The change in labelling allows for the reader to interpret the graph without a speaker pointing out differences.
-
+How the change alters what a reader sees: The change in labelling allows
+for the reader to interpret the graph without a speaker pointing out
+differences.
 
 ## Limits
 
-The data cannot tell us how popular the fighter is, the judge's bias, and the judge's skills in argument
+The data cannot tell us how popular the fighter is, the judge's bias,
+and the judge's skills in argument
 
 ## Why it matters
 
-Our findings show us that, based on the data, matches which last longer tend to less often have unanimous decisions. Additionally, it shows that one judge often votes further from average when agreement verdicts are given.
+Our findings show us that, based on the data, matches which last longer
+tend to less often have unanimous decisions. Additionally, it shows that
+one judge often votes further from average when agreement verdicts are
+given.
 
 ## Sources
 
-MMA decisions. MMA Decisions. (n.d.). http://mmadecisions.com/ 
-ESPN Internet Ventures. (n.d.). MMA on ESPN - UFC, PFL and Bellator Fights Coverage. ESPN. https://www.espn.com/mma/ 
+MMA decisions. MMA Decisions. (n.d.). http://mmadecisions.com/ ESPN
+Internet Ventures. (n.d.). MMA on ESPN - UFC, PFL and Bellator Fights
+Coverage. ESPN. https://www.espn.com/mma/
 
 ## Acknowledgments
 

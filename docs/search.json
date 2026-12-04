@@ -677,5 +677,75 @@
     "title": "How a Judge changes a Verdict",
     "section": "Sources and AI use",
     "text": "Sources and AI use\n\n\nMMA decisions. MMA Decisions. (n.d.). http://mmadecisions.com/ ESPN Internet Ventures. (n.d.). MMA on ESPN - UFC, PFL and Bellator Fights Coverage. ESPN. https://www.espn.com/mma/\nAI use: none"
+  },
+  {
+    "objectID": "reports/cp_sports_report.html",
+    "href": "reports/cp_sports_report.html",
+    "title": "Challenge Project: Sports Data",
+    "section": "",
+    "text": "ImportantEdit the code in the script. The report and the slides only read it.\n\n\n\nThe code lives in scripts/cp_sports.R. Your words (questions, findings, limits) live in the report and the slides. Keep the code chunks here empty: on render, each one runs the script’s code, so code typed into them is ignored. Fix the code in the script."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#questions",
+    "href": "reports/cp_sports_report.html#questions",
+    "title": "Challenge Project: Sports Data",
+    "section": "Questions",
+    "text": "Questions\n\nQ1) How often do matches end with judges in agreement?\nQ2) Does a lower score margin from one judge show less agreement verdicts?\n\n\nChanges from my approved proposal\nI decided, through the working process, to use a jitterplot to see means of each agreement verdict’s margin from judge 1."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#data",
+    "href": "reports/cp_sports_report.html#data",
+    "title": "Challenge Project: Sports Data",
+    "section": "Data",
+    "text": "Data\nMMA decisions. MMA Decisions. (n.d.). http://mmadecisions.com/ ESPN Internet Ventures. (n.d.). MMA on ESPN - UFC, PFL and Bellator Fights Coverage. ESPN. https://www.espn.com/mma/ One row is one match (5000 rows)\n\nput_in_place(\"sports.csv\")\n\nsports &lt;- read_csv(\"data/sports.csv\", show_col_types = FALSE)\n\nif (looks_damaged(sports)) {\n  stop(\"Your data file looks damaged (each row in one column): it may \",\n       \"have been re-saved by a spreadsheet app. Ask your instructor for a \",\n       \"fresh copy.\", call. = FALSE)\n}\n\n# Your columns (name, type, how many different values, how many missing).\n# Never put a name, bib, team or judge column in a figure, table or\n# slide: those are private people (project page, Privacy).\nshow_columns(sports)\n\n# A tibble: 32 × 4\n   column        type      values missing\n   &lt;chr&gt;         &lt;chr&gt;      &lt;int&gt;   &lt;int&gt;\n 1 date          Date         965       0\n 2 event         character   1135       0\n 3 arena         character    432       0\n 4 city          character    258       7\n 5 fighter1      character   1956       0\n 6 fighter2      character   1992       0\n 7 result_type   character      3       0\n 8 judge1        character    321       0\n 9 judge1_score1 numeric       26       0\n10 judge1_score2 numeric       26       0\n11 judge2        character    403       0\n12 judge2_score1 numeric       23       0\n13 judge2_score2 numeric       25       0\n14 judge3        character    344       0\n15 judge3_score1 numeric       27       0\n16 judge3_score2 numeric       27       0\n17 winner        character   1733       0\n18 winner2       character      3       0\n19 judge1_margin numeric       19       0\n20 judge2_margin numeric       16       0\n21 judge3_margin numeric       19       0\n22 judge1_perc   character     56       0\n23 judge2_perc   character     52       0\n24 judge3_perc   character     58       0\n25 rounds        numeric        3       0\n26 judge1_dev    numeric       12       0\n27 judge2_dev    numeric       13       0\n28 judge3_dev    numeric       12       0\n29 judge1_out    character      3       0\n30 judge2_out    character      3       0\n31 judge3_out    character      3       0\n32 agreement     character      5       0\n\n\n\nData move 1\n\n# Why my question needs this: Mutating data this way allows us to formally access what factors we need\nmove1 &lt;- sports %&gt;%\n  mutate(\n    frounds = factor(rounds),\n    has_outcome = agreement == 'Agree',\n    marginabs = abs(judge1_margin))\n\n# Example: move1 &lt;- sports %&gt;% filter(...)\n# show_change(sports, move1, group = ...)\n\nWhat it does and why my question needs it: This move creates new columns, allowing us to use the number of rounds in a match as a factor, gives us a boolean value for figure1, and interprets the judge1_margin column as an absolute value. This makes the data easier to work with and apply to see trends.\n\n\nData move 2\n\n# Why my question needs this: This combines all \"judge\" agreement values for easier reading in figure 2\nmove2 &lt;- move1 %&gt;% mutate(agreement = fct_collapse(agreement, \"Agree\" = \"Agree\", \"Disagree\" = \"Disagree\", \"Judge\" = c(\"judge1\", \"judge2\", \"judge3\")))\n# Example: move2 &lt;- move1 %&gt;% mutate(...)\n# show_change(move1, move2, group = ...)\nprepared &lt;- move2\n\nWhat it does and why my question needs it: This move merges all three unique judge-specific rulings into one value; all are small groups, and this allows for a larger group to compare with."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#figures",
+    "href": "reports/cp_sports_report.html#figures",
+    "title": "Challenge Project: Sports Data",
+    "section": "Figures",
+    "text": "Figures\n\nJudges Agree Less If Match Lasts 12 Rounds\n\n\n\n\n\n\n\n\n\nGrammar line: x: percentage with agreement outcome, y: rounds within the occurrence’s match, fill: true/false value for agreement, scales: percent\nWhat it shows: This graph shows that, according to our data, judges agree less on a decision when the match lasts for 12 rounds\n\n\nJudge Margin highest when Agreed\n\n\n\n\n\n\n\n\n\nGrammar line: x: Agreement Verdict, y: Absolute Value of Judge1’s score margin and Mean of Score Margin, panel: Number of Rounds in a match\nWhat it shows: The graph shows that judge1’s score margin falls highest on average when the verdict is in agreement for the match."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#integrity-audit",
+    "href": "reports/cp_sports_report.html#integrity-audit",
+    "title": "Challenge Project: Sports Data",
+    "section": "Integrity audit",
+    "text": "Integrity audit\n\n\n\n\n\n\n\n\n\n\nFigure\nCodes it meets (at least two)\nOne fix I made\nWhy\n\n\n\n\nFig1\nI6, I3\nI changed the legend label\nDescribing the outcome is far more versatile than just asking if it has the outcome\n\n\nFig2\nD3, P3\nI simplified the title\nThis allows for interpretation that cannot be missed\n\n\n\n\n\n\n\n\n\n\nColor check\n\n\n\nfig1: 2 colors. The red-green simulations come from a validated model;\nthe blue-yellow one is an approximation.\n# A tibble: 3 × 3\n  view                      smallest_difference at_least_20\n  &lt;chr&gt;                                   &lt;dbl&gt; &lt;chr&gt;      \n1 Red-green (deuteranopia)                 99.5 Yes        \n2 Red-green (protanopia)                  119.  Yes        \n3 Blue-yellow (approximate)                81.3 Yes        \n\n\n\n\nBefore and after\n\n\n\n\n\n\n\n\n\n\n\nHow the change alters what a reader sees: The change in labelling allows for the reader to interpret the graph without a speaker pointing out differences."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#limits",
+    "href": "reports/cp_sports_report.html#limits",
+    "title": "Challenge Project: Sports Data",
+    "section": "Limits",
+    "text": "Limits\nThe data cannot tell us how popular the fighter is, the judge’s bias, and the judge’s skills in argument"
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#why-it-matters",
+    "href": "reports/cp_sports_report.html#why-it-matters",
+    "title": "Challenge Project: Sports Data",
+    "section": "Why it matters",
+    "text": "Why it matters\nOur findings show us that, based on the data, matches which last longer tend to less often have unanimous decisions. Additionally, it shows that one judge often votes further from average when agreement verdicts are given."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#sources",
+    "href": "reports/cp_sports_report.html#sources",
+    "title": "Challenge Project: Sports Data",
+    "section": "Sources",
+    "text": "Sources\nMMA decisions. MMA Decisions. (n.d.). http://mmadecisions.com/ ESPN Internet Ventures. (n.d.). MMA on ESPN - UFC, PFL and Bellator Fights Coverage. ESPN. https://www.espn.com/mma/"
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#acknowledgments",
+    "href": "reports/cp_sports_report.html#acknowledgments",
+    "title": "Challenge Project: Sports Data",
+    "section": "Acknowledgments",
+    "text": "Acknowledgments\nGeeksForGeeks, Reddit, StackOverflow, and my previous code"
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#ai-use",
+    "href": "reports/cp_sports_report.html#ai-use",
+    "title": "Challenge Project: Sports Data",
+    "section": "AI use",
+    "text": "AI use\nAI use: None"
   }
 ]

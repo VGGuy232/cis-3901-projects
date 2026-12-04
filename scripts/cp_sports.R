@@ -300,16 +300,11 @@ move1 <- sports %>%
 move2 <- move1 %>% mutate(agreement = fct_collapse(agreement, "Agree" = "Agree", "Disagree" = "Disagree", "Judge" = c("judge1", "judge2", "judge3")))
 # Example: move2 <- move1 %>% mutate(...)
 # show_change(move1, move2, group = ...)
-
-## ---- move3 ----
-# Why my question needs this: ___
-move3 <- move2
-# Example: move3 <- move2 %>% filter(...)
-# show_change(move2, move3, group = ...)
+prepared <- move2
 
 ## ---- prepared ----
 # Your figures use prepared: the data after your moves (as is until then).
-prepared <- move3
+prepared <- move2
 
 
 ## ---- about-figures ----
@@ -332,7 +327,7 @@ prepared <- move3
 # checks out of them (the report shows every color check for you).
 
 ## ---- fig1 ----
-fig1 <- prepared %>% ggplot(aes(y = frounds, fill = has_outcome)) +
+fig1 <- ggplot(prepared, aes(y = frounds, fill = has_outcome)) +
   geom_bar(position = "fill") +
   labs(title = "Judges Agree Less often on 12-round matches", x = "Percentage of Agreement", y = "# of Rounds", fill = "Agreement Status") +
   scale_x_continuous(labels = scales::percent)
@@ -343,8 +338,8 @@ show_plot(fig1)
 fig2means <- prepared %>% group_by(frounds, agreement) %>% 
   summarise(meanmar = mean(marginabs), .groups = "drop")
 
-fig2 <- prepared %>% 
-  ggplot(aes(x = agreement, y = marginabs)) +
+fig2 <-
+  ggplot(prepared, aes(x = agreement, y = marginabs)) +
   geom_jitter(width = 0.15, height = 0, alpha = 0.2) + 
   geom_point(data = fig2means, aes(y = meanmar), color = "purple", size = 1.2) + 
   geom_text(data = fig2means, aes(y = meanmar, label = round(meanmar, 1)), color = "green", hjust = 1.28) +
@@ -354,7 +349,12 @@ fig2 <- prepared %>%
 show_plot(fig2)
 
 ## ---- fig3 ----
-fig3 <- NULL
+fig3 <- prepared %>%
+  ggplot(aes(x = marginabs, y = after_stat(count / sum(count)))) +
+  geom_histogram(bins = 30) +
+  scale_y_continuous(labels = scales::percent) +
+  labs(title = "Judge1's score margin share from matches collected", x = "Margin (continuous)", y = "Percentage")
+
 show_plot(fig3)
 
 ## ---- fig_before ----
@@ -387,7 +387,7 @@ show_plot(fig_before)
 
 ## ---- color-checks ----
 # The color check for every colored figure (the report shows it).
-for (name in c("fig1", "fig2", "fig3")) {
+for (name in c("fig1", "fig2")) {
   if (length(plotted_colors(get(name))) >= 2) {
     cat("\n", name, ": ", sep = "")
     print(color_check(get(name)))
