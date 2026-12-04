@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Your Name">
+<meta name="author" content="Samuel Taylor">
 
-<title>Fairness Data report: your title here – CIS-3901 Projects</title>
+<title>Fairness Data report: Income Gap between Sexes – CIS-3901 Projects</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -136,7 +136,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="dropdown-menu" aria-labelledby="nav-menu-reports">    
         <li>
     <a class="dropdown-item" href="../reports/fairness_report.html">
- <span class="dropdown-text">Fairness Data report: your title here</span></a>
+ <span class="dropdown-text">Fairness Data report: Income Gap between Sexes</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../reports/sports_report.html">
@@ -151,7 +151,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="dropdown-menu" aria-labelledby="nav-menu-slides">    
         <li>
     <a class="dropdown-item" href="../presentations/fairness_slides.html">
- <span class="dropdown-text">Fairness Data: your title here</span></a>
+ <span class="dropdown-text">Fairness Data: Income Gap between Sexes</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../presentations/sports_slides.html">
@@ -206,7 +206,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Fairness Data report: your title here</h1>
+<h1 class="title">Fairness Data report: Income Gap between Sexes</h1>
 </div>
 
 
@@ -216,7 +216,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Author</div>
     <div class="quarto-title-meta-contents">
-             <p>Your Name </p>
+             <p>Samuel Taylor </p>
           </div>
   </div>
     
@@ -232,43 +232,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="question-and-context" class="level2">
 <h2 class="anchored" data-anchor-id="question-and-context">1. Question and context</h2>
 <p>Which question do you ask, and why does it matter? Name the groups (defined by a sensitive attribute, such as sex, race or age) whose outcomes you compare.</p>
+<p>Q1) What percentage of women make over $50K a year compared to men? - This shows us our basis step, showing what portion of men and women make over 50K per year. We compare sexes in this question.</p>
+<p>Q2) Within each marital status, how does the share of women earning over $50K compare with the share of men? - This breaks up our two larger groups into smaller portions; we can see how the metric spans between people of different relationship status. In this question, we also use sexes as a comparison.</p>
+<p>Q3) Within each marital status, how do women’s and men’s weekly hours compare? - Our final extension is comparing different marital statuses across sexes by how many hours they work. This allows us to look for a possible confounding variable present in our conclusion. We compare sexes yet again as our sensitive attribute.</p>
 </section>
 <section id="data" class="level2">
 <h2 class="anchored" data-anchor-id="data">2. Data</h2>
-<p>Source and APA citation (from your dataset’s card in <code>data/fairness/</code>), what one row represents, and the sample size.</p>
+<p>Becker, B. &amp; Kohavi, R. (1996). <em>Adult</em> [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5XW20. Accessed through Fairlearn (<code>fetch_adult</code>). One row is one person (5000 rows)</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Read the tidy CSV that your script in scripts/ wrote to data/tidy/</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>my_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"../data/tidy/your_file.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>my_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"/cloud/project/data/fairness.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 <section id="tidying-summary" class="level2">
 <h2 class="anchored" data-anchor-id="tidying-summary">3. Tidying summary</h2>
-<p>Summarize in a few sentences which problems you fixed and how; link to your script, for example <a href="../scripts/01_tidy_fairness.R"><code>scripts/01_tidy_fairness.R</code></a>.</p>
+<p>For tidying, I assigned our prepared data with only relevant columns; additionally, I condensed names from the marital_status column, to allow for easily read data. (/cloud/project/scripts/cp_fairness.r)</p>
 </section>
 <section id="figures" class="level2">
 <h2 class="anchored" data-anchor-id="figures">4. Figures</h2>
-<p>Three figures comparing the groups. Under each, explain your design choices (geom, mappings, scales, facets, colors). Give each figure <code>fig-cap</code> and <code>fig-alt</code>.</p>
+<p>I decided a simple bar graph for proportions would be the most easily interpreted, and formatted with percent scales to understand the amount out of the total.</p>
+<p>For perspective purposes, I included labels of total counts of instances per sex; additionally, the use of standard bar graphs allows for scale to be more easily recognized.</p>
+<p>A jitterplot shows spread most readily; however, to see the mean, I decided to overlay points and text onto the graphs directly, so means could be interpreted as well. Purple and Green are very contrasting colours, and therefore were used on points and text. I also panelled by sex to distinguish the differing trend when comparing between two sexes.</p>
 </section>
 <section id="what-the-figures-show" class="level2">
 <h2 class="anchored" data-anchor-id="what-the-figures-show">5. What the figures show</h2>
-<p>Describe the differences between groups that the figures show. Describe differences, not causes: these data cannot show that belonging to a group causes an outcome.</p>
+<p>Figure 1 shows that, according to our data, roughly 30% of males make over 50K, while less than 12% of females have an income over that point.</p>
+<p>Figure 2 shows that generally a higher percentage of traditionally married individuals between both sexes make over 50K, with far lower percentage of people who are not married (previously or never married) falling in the same income range</p>
+<p>Figure 3 tells us that, in our data, those who have never been married tend to work less hours; inversely, those who are traditionally married work more hours when looking at males. For females, however, those who have previously been married work more than our other two status groups, but stay roughly consistent overall.</p>
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">6. Limitations</h2>
-<p>Provenance of the data, small groups (fewer than 30 rows; see your dataset card), and what the data cannot tell us.</p>
+<p>Some groups under marital_status were very small, and therefore were combined for legibility. However, the Female-labelled occurance count was roughly half of the Male-labelled occurance count, and therefore may not be entirely accurate in conclusions. We also cannot account for outside factors in our questions, such as presence of offspring, work experience, or those who did not give answer.</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">7. References</h2>
-<p>APA references: the dataset, Fairlearn, and any other sources you used.</p>
+<p>Becker, B. &amp; Kohavi, R. (1996). <em>Adult</em> [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5XW20. Accessed through Fairlearn (<code>fetch_adult</code>). Stack Overflow. (2022, March 1). How do you add quantifying “count” labels to bar graphs made with ggplot2 in R? https://stackoverflow.com/questions/71302816/how-do-you-add-quantifying-count-labels-to-bar-graphs-made-with-ggplot2-in-r GeeksforGeeks. (2025, July 23). Plotting large datasets with ggplot2’s geom_point() and geom_bin2d(). https://www.geeksforgeeks.org/r-language/plotting-large-datasets-with-ggplot2s-geom_point-and-geom_bin2d/</p>
 </section>
 <section id="ai-use-statement" class="level2">
 <h2 class="anchored" data-anchor-id="ai-use-statement">8. AI-use statement</h2>
-<p>State whether and how you used AI tools, following the course policy.</p>
+<p>I did not use AI; I instead worked through using stackoverflow and GeeksForGeeks articles, as well as the definition lookup tool in R, followed by trial-and-error.</p>
 
 
 </section>

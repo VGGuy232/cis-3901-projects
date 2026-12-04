@@ -1,15 +1,39 @@
 ---
-title: "Fairness Data report: your title here"
-author: "Your Name"
+title: "Fairness Data report: Income Gap between Sexes"
+author: "Samuel Taylor"
+editor: 
+  markdown: 
+    wrap: sentence
 ---
 
 ## 1. Question and context
 
-Which question do you ask, and why does it matter? Name the groups (defined by a sensitive attribute, such as sex, race or age) whose outcomes you compare.
+Which question do you ask, and why does it matter?
+Name the groups (defined by a sensitive attribute, such as sex, race or age) whose outcomes you compare.
+
+Q1) What percentage of females make over \$50K a year compared to males?
+- This shows us our basis step, showing what portion of men and women make over 50K per year.
+We compare sexes in this question.
+
+Q2) Within each marital status, how does the share of females earning over \$50K compare with the share of males?
+- This breaks up our two larger groups into smaller portions; we can see how the metric spans between people of different relationship status.
+In this question, we also use sexes as a comparison.
+
+Q3) Within each marital status, how do women's and men's weekly hours compare?
+- Our final extension is comparing different marital statuses across sexes by how many hours they work.
+This allows us to look for a possible confounding variable present in our conclusion.
+We compare sexes yet again as our sensitive attribute.
 
 ## 2. Data
 
-Source and APA citation (from your dataset's card in `data/fairness/`), what one row represents, and the sample size.
+Becker, B.
+& Kohavi, R.
+(1996).
+*Adult* \[Dataset\].
+UCI Machine Learning Repository.
+https://doi.org/10.24432/C5XW20.
+Accessed through Fairlearn (`fetch_adult`).
+One row is one person (5000 rows)
 
 ```{r}
 #| label: read-data
@@ -17,29 +41,77 @@ Source and APA citation (from your dataset's card in `data/fairness/`), what one
 library(tidyverse)
 
 # Read the tidy CSV that your script in scripts/ wrote to data/tidy/
-my_data <- read_csv("../data/tidy/your_file.csv")
+my_data <- read_csv("/cloud/project/data/fairness.csv")
 ```
 
 ## 3. Tidying summary
 
-Summarize in a few sentences which problems you fixed and how; link to your script, for example [`scripts/01_tidy_fairness.R`](../scripts/01_tidy_fairness.R).
+For tidying, I assigned our prepared data with only relevant columns; additionally, I condensed names from the marital_status column, to allow for easily read data.
+(/cloud/project/scripts/cp_fairness.r)
 
 ## 4. Figures
 
-Three figures comparing the groups. Under each, explain your design choices (geom, mappings, scales, facets, colors). Give each figure `fig-cap` and `fig-alt`.
+```{r}
+#| label: fig1
+#| echo: false
+#| fig-cap: "Income Gap bar chart filled by share of those working >50K"
+#| fig-alt: "This graph shows that more males proportionately make above 50K than females."
+```
+
+I decided a simple bar graph for proportions would be the most easily interpreted, and formatted with percent scales to understand the amount out of the total.
+
+```{r}
+#| label: fig2
+#| echo: true
+#| fig-cap: "Bar Chart showing the percentage in each marital status making over 50K, deviated by sex"
+#| fig-alt: "This graph shows that most of those with an income above 50k per both sexes tend to be traditionally married."
+```
+
+For perspective purposes, I included labels of total counts of instances per sex; additionally, the use of standard bar graphs allows for scale to be more easily recognized.
+
+```{r}
+#| label: fig3
+#| echo: true
+#| fig-cap: "Jitterplot showing the number of hours each person works, divided by both sex and marital status."
+#| fig-alt: "This graph shows that those never married tend to work less, and traditionally married males work more hours on average than females."
+```
+
+A jitterplot shows spread most readily; however, to see the mean, I decided to overlay points and text onto the graphs directly, so means could be interpreted as well.
+Purple and Green are very contrasting colours, and therefore were used on points and text.
+I also panelled by sex to distinguish the differing trend when comparing between two sexes.
 
 ## 5. What the figures show
 
-Describe the differences between groups that the figures show. Describe differences, not causes: these data cannot show that belonging to a group causes an outcome.
+Figure 1 shows that, according to our data, roughly 30% of males make over 50K, while less than 12% of females have an income over that point.
+
+Figure 2 shows that generally a higher percentage of traditionally married individuals between both sexes make over 50K, with far lower percentage of people who are not married (previously or never married) falling in the same income range
+
+Figure 3 tells us that, in our data, those who have never been married tend to work less hours; inversely, those who are traditionally married work more hours when looking at males.
+For females, however, those who have previously been married work more than our other two status groups, but stay roughly consistent overall.
 
 ## 6. Limitations
 
-Provenance of the data, small groups (fewer than 30 rows; see your dataset card), and what the data cannot tell us.
+Some groups under marital_status were very small, and therefore were combined for legibility.
+However, the Female-labelled occurance count was roughly half of the Male-labelled occurance count, and therefore may not be entirely accurate in conclusions.
+We also cannot account for outside factors in our questions, such as presence of offspring, work experience, or those who did not give answer.
 
 ## 7. References
 
-APA references: the dataset, Fairlearn, and any other sources you used.
+Becker, B.
+& Kohavi, R.
+(1996).
+*Adult* \[Dataset\].
+UCI Machine Learning Repository.
+https://doi.org/10.24432/C5XW20.
+Accessed through Fairlearn (`fetch_adult`).
+Stack Overflow.
+(2022, March 1).
+How do you add quantifying "count" labels to bar graphs made with ggplot2 in R?
+https://stackoverflow.com/questions/71302816/how-do-you-add-quantifying-count-labels-to-bar-graphs-made-with-ggplot2-in-r GeeksforGeeks.
+(2025, July 23).
+Plotting large datasets with ggplot2's geom_point() and geom_bin2d().
+https://www.geeksforgeeks.org/r-language/plotting-large-datasets-with-ggplot2s-geom_point-and-geom_bin2d/
 
 ## 8. AI-use statement
 
-State whether and how you used AI tools, following the course policy.
+I did not use AI; I instead worked through using stackoverflow and GeeksForGeeks articles, as well as the definition lookup tool in R, followed by trial-and-error.

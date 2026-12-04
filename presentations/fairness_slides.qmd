@@ -1,29 +1,102 @@
 ---
-title: "Fairness Data: your title here"
-author: "Your Name"
+title: "Fairness Data: Income Gap between Sexes"
+author: "Samuel Taylor"
 format: revealjs
 # The oral presentation (Fri, Dec 4) is about 7 minutes: plan about 1 minute per slide.
 ---
 
-## Question
+## Questions
 
-Your question, and the groups you compare.
+- F1) What percentage of women make over \$50K a year compared to men? (Sexes)
+- F2) Within each marital status, how does the share of females earning over \$50K compare with the share of males?
+- F3) Within each marital status, how do female's and male's weekly hours compare?
 
-## Main figure
+## Figure 1: Income Gap
 
 ```{r}
 #| label: main-figure
-#| eval: false
+#| eval: true
+#| echo: false
+#| fig-cap: "Income Gap bar chart filled by share of those working >50K"
+#| fig-alt: "This graph shows that more males proportionately make above 50K than females." 
 library(tidyverse)
 
-my_data <- read_csv("../data/tidy/your_file.csv")
+my_data <- read_csv("/cloud/project/data/fairness.csv")
 # Your ggplot code here; add fig-cap and fig-alt
+prepared <- my_data %>% select(person_id, sex, marital_status, hours_per_week, income) %>%
+  mutate(marital_status = fct_collapse(marital_status, "Traditional" = c("Married-civ-spouse", "Married-AF-spouse", "Married-spouse-absent"), "Never Married" = "Never-married", "Prev. Married" = c('Widowed', 'Separated', 'Divorced')))
+
+ggplot(prepared, aes(y = sex, fill = income)) +
+  geom_bar(position = "fill") + 
+  labs(
+    title = "Income Gap between Males and Females",
+    subtitle = "Compared by meeting salary of 50K or above",
+    x = "Percent with income >50K/yr",
+    y = "Sex",
+    fill = "Income Groups"
+  ) +
+  scale_x_continuous(labels = scales::percent)
+
+
+```
+## Figure 2: Marital Comparison
+
+```{r}
+#| label: sec-figure
+#| eval: true
+#| echo: false
+#| fig-cap: "Bar Chart showing the percentage in each marital status making over 50K, deviated by sex"
+#| fig-alt: "This graph shows that most of those with an income above 50k per both sexes tend to be traditionally married."
+
+fig2_rates <- prepared %>% mutate(panel = sex) %>%
+  add_count(panel, name = "panel_n") %>%
+  mutate(panel = paste0(panel, " (n = ", scales::comma(panel_n), ")")) %>%
+  group_by(panel, marital_status) %>%
+  summarize(n = n(), rate = mean(income == ">50K"), .groups = "drop")
+
+fig2_rates %>% ggplot(aes(x = marital_status, y = rate)) +
+  geom_col() +
+  facet_wrap(vars(panel)) +
+  scale_y_continuous(labels = scales::percent) + labs(
+    title = "Married Individuals tend to Make More", 
+    subtitle = "Panelled by sex",
+    x = "Marital Status",
+    y = "Percentage making >50K"
+  )
 ```
 
+
+## Figure 3: Marital Work Averages
+```{r}
+#| label: ter-figure
+#| eval: true
+#| echo: false
+#| fig-cap: "Jitterplot showing the number of hours each person works, divided by both sex and marital status."
+#| fig-alt: "This graph shows that those never married tend to work less, and traditionally married males work more hours on average than females."
+
+fig3means <- prepared %>% group_by(sex, marital_status) %>% 
+  summarise(means = mean(hours_per_week), .groups = "drop")
+
+prepared %>% 
+  ggplot(aes(x = marital_status, y = hours_per_week)) +
+  geom_jitter(width = 0.15, height = 0, alpha = 0.2) + 
+  geom_point(data = fig3means, aes(y = means), color = "purple", size = 3) + 
+  geom_text(data = fig3means, aes(y = means, label = round(means, 1)), color = "green", hjust = 1.58) +
+  labs(title = "Males Shown to Work More Hours", x = "Marital Status by Sex", y = "Hours Worked per Week") +
+  facet_grid(cols = vars(sex))
+
+```
 ## What it shows
 
-The differences between groups that the figure shows (differences, not causes).
+Figure 1 shows the large gap in those making over 50K a year that are female compared to those who are male.
+
+Figure 2 splits the metric of those who make over 50K by marital status and displays that a higher share of those who are traditionally married have an income over our indicator
+
+Figure 3 plots all hours in which each sex and marital status works per week, and labels the means of each group; this shows us that, on average in our data, those who are not married work less hours. Interestingly, males who are married work significantly more, while females work just slightly more (and less than those previously married)
 
 ## Limitations
 
-Provenance, small groups, and what the data cannot tell us.
+We have 5000 occurrences, but several issues arise; 
+Significantly fewer inputs from females than males (2/1 ratio)
+Can not take into account those who could not participate in the study
+Indicator point but does not account for far extremes of income (100K or 20K, for example)
